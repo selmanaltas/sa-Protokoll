@@ -33,7 +33,7 @@ const dde=d=>d?d.split('-').reverse().join('.'):'';
 let db={customers:[],protocols:[],me:{name:'',contact:''}},S={v:'dash',flt:'all'};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
 /* Speicher: IndexedDB (nur dieses Gerät) */
-const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('sa-protokoll',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('sa',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 async function load(){try{const d=await idb();const v=await new Promise(r=>{const g=d.transaction('k').objectStore('k').get('db');g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)});if(v)db=v}catch(e){toast('Speicher nicht verfügbar')}}
 let st;function save(){clearTimeout(st);st=setTimeout(async()=>{try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(db,'db')}catch(e){toast('Speichern fehlgeschlagen')}},300)}
 /* Fachliche Vorlagen (kein KI-Modell). Rechtsgrundlagen sind VORSCHLÄGE und müssen bestätigt werden. */
